@@ -14,3 +14,7 @@ PS1='[\u@\h \W]\$ '
 
 . "$HOME/.cargo/env"
 source /home/shuntaide/extra/completions/alacritty.bash
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/shuntaide/.local/bin:$PATH"

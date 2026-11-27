@@ -7,3 +7,7 @@ export NVM_DIR="$HOME/.nvm"
 
 # Added by OrbStack: command-line tools and integration
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/shuntaide/.local/bin:$PATH"

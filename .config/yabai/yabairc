@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # the scripting-addition must be loaded manually if
 # you are running yabai on macOS Big Sur. Uncomment
@@ -40,7 +40,7 @@ yabai -m config mouse_drop_action swap
 # general space settings
 yabai -m config layout bsp
 yabai -m config top_padding 12
-yabai -m config bottom_padding 12
+yabai -m config bottom_padding 2
 yabai -m config left_padding 12
 yabai -m config right_padding 12
 yabai -m config window_gap 06
@@ -49,5 +49,89 @@ yabai -m config window_gap 06
 yabai -m rule --add app='Finder' manage=off
 yabai -m rule --add app='System Settings' manage=off
 yabai -m rule --add app='MATLAB' manage=off
+yabai -m rule --add app='Riot Client' manage=off
+yabai -m rule --add app='League of Legends' manage=off
+yabai -m rule --add app='Zoom.us' manage=off
+
+## default application sapce
+ensure_spaces() {
+    local required="$1"
+    local current
+
+    current=$(yabai -m query --spaces | jq 'length')
+
+    echo "$current"
+    echo "$required"
+
+    while [ "$current" -lt "$required" ]; do
+        yabai -m space --create
+        current=$((current + 1))
+    done
+}
+
+label_space() {
+  local space_idx="$1"
+  local label="$2"
+
+  yabai -m space "$space_idx" --label "$label"
+}
+
+add_app_rule() {
+    local app_regex="$1"
+    local space_label="$2"
+
+    yabai -m rule --add app="$app_regex" space="$space_label"
+}
+
+move_app_to_space() {
+    local app_name="$1"
+    local space_label="$2"
+
+    yabai -m query --windows \
+    | jq -r --arg app "$app_name" '.[] | select(.app == $app) | .id' \
+    | while read -r id; do
+        yabai -m window "$id" --space "$space_label"
+    done
+}
+
+space_index() {
+    yabai -m query --spaces \
+    | jq -r --arg label "$1" '.[] | select(.label==$label) | .index'
+}
+
+clean_space() {
+    local label="$1"
+    local allowed="$2"
+    local index
+
+    index=$(space_index "$label")
+
+    [ -n "$index" ] || return 1
+
+    yabai -m query --windows \
+    | jq -r --argjson space "$index" --arg app "$allowed" \
+      '.[] | select(.space == $space and .app != $app) | .id' \
+    | while read -r id; do
+        yabai -m window "$id" --space 4
+    done
+}
+
+
+ensure_spaces 4 # 3+1()
+label_space 1 term
+label_space 2 chat
+label_space 3 web
+
+add_app_rule "^iTerm2$" "term"
+add_app_rule "^Slack$" "chat"
+add_app_rule "^Google Chrome$" "web"
+
+move_app_to_space "iTerm2" "term"
+move_app_to_space "Slack" "chat"
+move_app_to_space "Google Chrome" "web"
+
+clean_space term "iTerm2"
+clean_space chat "Slack"
+clean_space web "Google Chrome"
 
 echo "yabai configuration loaded.."

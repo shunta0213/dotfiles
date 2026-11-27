@@ -86,3 +86,23 @@ HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
 # End of lines configured by zsh-newuser-install
+
+# key-bindings
+function ghq-fzf() {
+  local src=$(ghq list | fzf --preview "ls -laTp $(ghq root)/{} | tail -n+4 | awk '{print \$9\"/\"\$6\"/\"\$7 \" \" \$10}'")
+  if [ -n "$src" ]; then
+    BUFFER="cd $(ghq root)/$src"
+    zle accept-line
+  fi
+  zle -R -c
+}
+zle -N ghq-fzf
+bindkey '^]' ghq-fzf
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+
+# nim
+export PATH=/Users/shuntaide/.nimble/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/shuntaide/.local/bin:$PATH"
