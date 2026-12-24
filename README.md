@@ -2,9 +2,14 @@
 
 Dotfiles for macOS and Linux.
 
-## Install
+## Docs
 
-See **[INSTALL.md](INSTALL.md)** for the required software and the full setup steps.
+| Doc | Contents |
+| --- | --- |
+| [docs/install.md](docs/install.md) | required software, install commands per OS (macOS / Arch / Ubuntu / headless), first launch |
+| [docs/nvim.md](docs/nvim.md) | Neovim layout, plugins, keymaps, adding a language / plugin, troubleshooting |
+
+## Quick start
 
 ```bash
 git clone https://github.com/shunta0213/dotfiles.git ~/dotfiles
@@ -16,9 +21,10 @@ cd ~/dotfiles
 `link.sh` detects the OS and links only the files used on it.
 Existing files are moved to `~/.dotfiles_backup/<timestamp>/` before linking.
 
+- On a machine without a GUI, only the CLI configs are linked (auto-detected, or `./link.sh --headless`).
 - Machine-specific shell settings go in `~/.zshrc.local` (not tracked).
 - tmux plugins are installed by [tpack](https://github.com/tmuxpack/tpack) and are not tracked.
-- To add a new file, add its path to the `COMMON` / `MAC` / `LINUX` list in `link.sh`.
+- To add a new file, add its path to the `COMMON` / `GUI_COMMON` / `MAC_GUI` / `LINUX_GUI` list in `link.sh`.
 
 ## Platform Specific
 
@@ -38,35 +44,4 @@ Existing files are moved to `~/.dotfiles_backup/<timestamp>/` before linking.
 
 ## Neovim
 
-```
-.config/nvim
-├── init.lua                 load order: options → keymaps → autocmds → lazy
-├── lazy-lock.json           pinned plugin versions (commit after :Lazy sync)
-└── lua
-    ├── config/              options, keymaps, autocmds, lazy.nvim setup
-    └── plugins/
-        ├── ui/              colorschemes
-        ├── editor/          treesitter, telescope, neo-tree, comment, ...
-        ├── coding/          completion, formatter, linter, copilot
-        ├── lsp/             lspconfig + mason (servers come from lang/)
-        └── lang/            one file per language
-```
-
-### Adding a language
-
-Create `lua/plugins/lang/<name>.lua`. Lists and tables are merged with the base specs:
-
-```lua
-return {
-  -- treesitter parser
-  { "nvim-treesitter/nvim-treesitter", opts = { ensure_installed = { "python" } } },
-  -- LSP server (installed by mason, enabled automatically)
-  { "neovim/nvim-lspconfig", opts = { servers = { pyright = {} } } },
-  -- formatter on save
-  { "mhartington/formatter.nvim", opts = { filetype = {
-    python = { function() return require("formatter.filetypes.python").black() end },
-  } } },
-  -- linter on save
-  { "mfussenegger/nvim-lint", opts = { linters_by_ft = { python = { "ruff" } } } },
-}
-```
+See [docs/nvim.md](docs/nvim.md).
