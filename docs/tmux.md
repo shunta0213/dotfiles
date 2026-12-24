@@ -117,8 +117,6 @@ Delete its `@plugin` line, reload (`prefix r`), then press `prefix M-u`.
 
 ## Notes
 
-- `set -g @continuum-restore 'on'` is in the config, but tmux-continuum / tmux-resurrect
-  are not installed, so it has no effect.
 - Over SSH without a clipboard tool, `y` copies only to the tmux buffer (`prefix ]` to paste).
 - On macOS, `/opt/homebrew/bin` is put on tmux's `PATH` so that tpack and plugins can find
   Homebrew tools.
