@@ -2,6 +2,11 @@
 # ~/.bashrc
 #
 
+# PATH (also needed by non-interactive shells)
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
+
 # fzf
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
@@ -12,9 +17,4 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
-. "$HOME/.cargo/env"
-source /home/shuntaide/extra/completions/alacritty.bash
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/shuntaide/.local/bin:$PATH"
+[ -f "$HOME/extra/completions/alacritty.bash" ] && source "$HOME/extra/completions/alacritty.bash"

@@ -5,34 +5,36 @@ compinit
 zstyle ':completion:*' menu select
 zstyle ':completion::complete:*' gain-privileges 1
 
+# helper: prepend a directory to PATH only if it exists
+path_prepend() { [ -d "$1" ] && export PATH="$1:$PATH"; }
+path_append()  { [ -d "$1" ] && export PATH="$PATH:$1"; }
+
 # pnpm
-export PNPM_HOME="/Users/shuntaide/Library/pnpm"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *) path_prepend "$PNPM_HOME" ;;
 esac
 # pnpm end
 
 # flutter
-export PATH="$PATH:$HOME/Documents/flutter/bin"
+path_append "$HOME/Documents/flutter/bin"
 
 # go
-export PATH="$PATH:$HOME/go/bin"
+path_append "$HOME/go/bin"
 
-# nvm
+# nvm (Arch Linux package)
 [ -f "/usr/share/nvm/init-nvm.sh" ] && source /usr/share/nvm/init-nvm.sh
 
 # aliases
 [ -e "${HOME}/.aliases" ] && source "${HOME}/.aliases"
 
-
-# fuzzy find
-if [[ $(uname) == "Linux" ]]; then
-  # maybe for ubuntu
-  source /usr/share/doc/fzf/examples/key-bindings.zsh
-elif [[ $(uname) == "darwin" ]]; then
-  [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-fi
+# fuzzy find (handles macOS and Linux itself)
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # prompt
 promptinit
@@ -50,29 +52,25 @@ setopt PROMPT_SUBST ; PS1='%F{green}%n@%m%f: %F{cyan}%~%f %F{red}$(__git_ps1 "(%
 \$ '
 
 # anyenv
-if [[ $(uname) == "Linux" ]]; then
-  export PATH="$HOME/.anyenv/bin:$PATH"
-fi
-eval "$(anyenv init -)"
+path_prepend "$HOME/.anyenv/bin"
+command -v anyenv >/dev/null && eval "$(anyenv init -)"
 
 # poetry
-export PATH="${HOME}/.local/bin:$PATH"
+path_prepend "$HOME/.local/bin"
 
 # local host ip
-if [[ $(uname) == "darwin" ]]; then
-  export LOCAL_HOST_IP=`ifconfig en0 | grep inet | grep -v inet6 | sed -E "s/inet ([0-9]{1,3}.[0-9]{1,3}.[0-9].{1,3}.[0-9]{1,3}) .*$/\1/" | tr -d "\t"`
+if [[ "$OSTYPE" == darwin* ]]; then
+  export LOCAL_HOST_IP=$(ipconfig getifaddr en0 2>/dev/null)
 fi
 
 # homebrew
-export PATH=/opt/homebrew/bin:$PATH
-
-## [Completion]
-## Completion scripts setup. Remove the following line to uninstall
-[[ -f /Users/shuntaide/.dart-cli-completion/zsh-config.zsh ]] && . /Users/shuntaide/.dart-cli-completion/zsh-config.zsh || true
-## [/Completion]
+if [[ "$OSTYPE" == darwin* ]]; then
+  path_prepend /opt/homebrew/bin
+fi
 
 # dart
-export PATH="$PATH":"$HOME/.pub-cache/bin"
+[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh"
+path_append "$HOME/.pub-cache/bin"
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f "${HOME}/Documents/google-cloud-sdk/path.zsh.inc" ]; then . "${HOME}/Documents/google-cloud-sdk/path.zsh.inc"; fi
@@ -89,20 +87,33 @@ SAVEHIST=1000
 
 # key-bindings
 function ghq-fzf() {
-  local src=$(ghq list | fzf --preview "ls -laTp $(ghq root)/{} | tail -n+4 | awk '{print \$9\"/\"\$6\"/\"\$7 \" \" \$10}'")
+  local root=$(ghq root)
+  local preview
+  if [[ "$OSTYPE" == darwin* ]]; then
+    preview="ls -laTp $root/{} | tail -n+4 | awk '{print \$9\"/\"\$6\"/\"\$7 \" \" \$10}'"
+  else
+    preview="ls -lAp --time-style=+%Y/%b/%-d $root/{} | tail -n+2 | awk '{print \$6 \" \" \$7}'"
+  fi
+  local src=$(ghq list | fzf --preview "$preview")
   if [ -n "$src" ]; then
-    BUFFER="cd $(ghq root)/$src"
+    BUFFER="cd $root/$src"
     zle accept-line
   fi
   zle -R -c
 }
-zle -N ghq-fzf
-bindkey '^]' ghq-fzf
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+if command -v ghq >/dev/null; then
+  zle -N ghq-fzf
+  bindkey '^]' ghq-fzf
+fi
+
+# java
+[[ "$OSTYPE" == darwin* ]] && path_prepend /opt/homebrew/opt/openjdk@21/bin
 
 # nim
-export PATH=/Users/shuntaide/.nimble/bin:$PATH
+path_prepend "$HOME/.nimble/bin"
 
+# Antigravity CLI etc.
+path_prepend "$HOME/.local/bin"
 
-# Added by Antigravity CLI installer
-export PATH="/Users/shuntaide/.local/bin:$PATH"
+# machine-specific settings (not tracked by git)
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

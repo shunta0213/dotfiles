@@ -1,16 +1,25 @@
-# Setup fzf
+# Setup fzf (macOS / Linux)
 # ---------
-if [[ ! "$PATH" == */opt/homebrew/opt/fzf/bin* ]]; then
+if [[ -d /opt/homebrew/opt/fzf/bin && ! "$PATH" == */opt/homebrew/opt/fzf/bin* ]]; then
   PATH="${PATH:+${PATH}:}/opt/homebrew/opt/fzf/bin"
 fi
 
-# Auto-completion
-# ---------------
-[[ $- == *i* ]] && source "/opt/homebrew/opt/fzf/shell/completion.zsh" 2> /dev/null
-
-# Key bindings
-# ------------
-source "/opt/homebrew/opt/fzf/shell/key-bindings.zsh"
+if [[ $- == *i* ]] && command -v fzf >/dev/null; then
+  if fzf --zsh >/dev/null 2>&1; then
+    # fzf >= 0.48: completion + key bindings
+    source <(fzf --zsh)
+  else
+    # older fzf: look for the files shipped by the package
+    for _d in /opt/homebrew/opt/fzf/shell /usr/share/fzf /usr/share/doc/fzf/examples; do
+      [[ -f $_d/completion.zsh ]] && source $_d/completion.zsh
+      if [[ -f $_d/key-bindings.zsh ]]; then
+        source $_d/key-bindings.zsh
+        break
+      fi
+    done
+    unset _d
+  fi
+fi
 
 # zsh; needs setopt re_match_pcre. You can, of course, adapt it to your own shell easily.
 tmuxkillf () {

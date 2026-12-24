@@ -1,1 +1,7 @@
 bg-saved.cfg
+
+# tmux plugins are installed by tpack
+.config/tmux/plugins/
+
+# machine-specific shell settings
+.zshrc.local

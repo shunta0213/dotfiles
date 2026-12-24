@@ -2,9 +2,5 @@
 # ~/.bash_profile
 #
 
+# .bashrc also loads cargo and ~/.local/bin
 [[ -f ~/.bashrc ]] && . ~/.bashrc
-. "$HOME/.cargo/env"
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/shuntaide/.local/bin:$PATH"
