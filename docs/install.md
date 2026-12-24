@@ -1,6 +1,6 @@
 # Setup
 
-[← README](../README.md) · [Neovim](nvim.md)
+[← README](../README.md) · [Neovim](nvim.md) · [tmux](tmux.md)
 
 How to set up a new macOS or Linux machine with these dotfiles.
 
@@ -35,7 +35,7 @@ How to set up a new macOS or Linux machine with these dotfiles.
 
 | Software | Used by |
 | --- | --- |
-| stylua, prettier, go (gofmt) | format-on-save in nvim (lua / js,ts / go) |
+| go (gofmt) | format-on-save for Go in nvim (stylua / prettier are installed by mason automatically) |
 | ImageMagick, Ghostscript, poppler | pdfreader.nvim (image mode needs a Kitty-graphics terminal) |
 | alacritty / wezterm | terminal emulator configs |
 | pnpm, flutter, gcloud, nim, dart | loaded by `.zshrc` only when installed |
@@ -127,7 +127,6 @@ anyenv install --init
 anyenv install nodenv
 exec $SHELL -l
 nodenv install 22.12.0 && nodenv global 22.12.0   # any 20+ version
-npm install -g prettier                            # optional
 ```
 
 ---

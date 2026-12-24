@@ -8,6 +8,7 @@ Dotfiles for macOS and Linux.
 | --- | --- |
 | [docs/install.md](docs/install.md) | required software, install commands per OS (macOS / Arch / Ubuntu / headless), first launch |
 | [docs/nvim.md](docs/nvim.md) | Neovim layout, plugins, keymaps, adding a language / plugin, troubleshooting |
+| [docs/tmux.md](docs/tmux.md) | tmux plugins, keymaps (prefix `Ctrl-a`), fzf shell helpers |
 
 ## Quick start
 

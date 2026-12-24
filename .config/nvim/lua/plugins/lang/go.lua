@@ -1,15 +1,5 @@
 return {
 	{ "nvim-treesitter/nvim-treesitter", opts = { ensure_installed = { "go" } } },
-	{
-		"mhartington/formatter.nvim",
-		opts = {
-			filetype = {
-				go = {
-					function()
-						return require("formatter.filetypes.go").gofmt()
-					end,
-				},
-			},
-		},
-	},
+	-- gofmt comes with Go itself
+	{ "stevearc/conform.nvim", opts = { formatters_by_ft = { go = { "gofmt" } } } },
 }

@@ -15,18 +15,8 @@ return {
 			},
 		},
 	},
-	{
-		"mhartington/formatter.nvim",
-		opts = {
-			filetype = {
-				lua = {
-					function()
-						return require("formatter.filetypes.lua").stylua()
-					end,
-				},
-			},
-		},
-	},
+	{ "stevearc/conform.nvim", opts = { formatters_by_ft = { lua = { "stylua" } } } },
+	{ "WhoIsSethDaniel/mason-tool-installer.nvim", opts = { ensure_installed = { "stylua" } } },
 	-- Neovim Lua API completion (successor of neodev.nvim)
 	{ "folke/lazydev.nvim", ft = "lua", opts = {} },
 }

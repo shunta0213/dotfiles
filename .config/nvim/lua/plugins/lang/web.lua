@@ -6,20 +6,15 @@ return {
 	},
 	{ "neovim/nvim-lspconfig", opts = { servers = { jsonls = {} } } },
 	{
-		"mhartington/formatter.nvim",
+		"stevearc/conform.nvim",
 		opts = {
-			filetype = {
-				javascript = {
-					function()
-						return require("formatter.filetypes.javascript").prettier()
-					end,
-				},
-				typescript = {
-					function()
-						return require("formatter.filetypes.typescript").prettier()
-					end,
-				},
+			formatters_by_ft = {
+				javascript = { "prettier" },
+				javascriptreact = { "prettier" },
+				typescript = { "prettier" },
+				typescriptreact = { "prettier" },
 			},
 		},
 	},
+	{ "WhoIsSethDaniel/mason-tool-installer.nvim", opts = { ensure_installed = { "prettier" } } },
 }
