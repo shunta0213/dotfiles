@@ -1,22 +1,13 @@
+-- Language servers are added in plugins/lang/*.lua via `opts.servers`.
+-- Servers listed there are installed by mason and enabled automatically.
 return {
 	"neovim/nvim-lspconfig",
 	event = { "BufReadPre", "BufNewFile" },
 	dependencies = {
-		{ "folke/neodev.nvim", opts = {} },
-		{ "mason-org/mason.nvim", opts = {} },
-		{ "mason-org/mason-lspconfig.nvim" },
-		{ "hrsh7th/cmp-nvim-lsp" },
+		"mason-org/mason.nvim",
+		"mason-org/mason-lspconfig.nvim",
+		"hrsh7th/cmp-nvim-lsp",
 	},
-
-	keys = { { "gd", vim.lsp.buf.definition, desc = "Go to definition" },
-		{ "gD", vim.lsp.buf.declaration, desc = "Go to declaration" },
-		{ "gr", vim.lsp.buf.references, desc = "References" },
-		{ "gi", vim.lsp.buf.implementation, desc = "Implementation" },
-		{ "K", vim.lsp.buf.hover, desc = "Hover" },
-		{ "<leader>rn", vim.lsp.buf.rename, desc = "Rename" },
-		{ "<leader>ca", vim.lsp.buf.code_action, desc = "Code Action" },
-	},
-
 	opts = {
 		diagnostics = {
 			underline = true,
@@ -28,26 +19,27 @@ return {
 			},
 			severity_sort = true,
 		},
-
-		servers = {
-			jsonls = {},
-			lua_ls = {
-				settings = {
-					Lua = {
-						workspace = {
-							checkThirdParty = false,
-						},
-						completion = {
-							callSnippet = "Replace",
-						},
-					},
-				},
-			},
-		},
+		servers = {},
 	},
-
 	config = function(_, opts)
 		vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
+
+		-- Buffer-local keymaps when a server attaches
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = vim.api.nvim_create_augroup("user_lsp_keymaps", { clear = true }),
+			callback = function(ev)
+				local map = function(lhs, rhs, desc)
+					vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = desc })
+				end
+				map("gd", vim.lsp.buf.definition, "Go to definition")
+				map("gD", vim.lsp.buf.declaration, "Go to declaration")
+				map("gr", vim.lsp.buf.references, "References")
+				map("gi", vim.lsp.buf.implementation, "Implementation")
+				map("K", vim.lsp.buf.hover, "Hover")
+				map("<leader>rn", vim.lsp.buf.rename, "Rename")
+				map("<leader>ca", vim.lsp.buf.code_action, "Code Action")
+			end,
+		})
 
 		local has_cmp, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
 		local capabilities = vim.tbl_deep_extend(
@@ -56,20 +48,17 @@ return {
 			has_cmp and cmp_nvim_lsp.default_capabilities() or {}
 		)
 
-		require("mason").setup()
-
-		local ensure_installed = vim.tbl_keys(opts.servers)
-
-		require("mason-lspconfig").setup({
-			ensure_installed = ensure_installed,
-			automatic_enable = true,
-		})
-
+		-- Configure servers before mason-lspconfig enables them
 		for server, server_opts in pairs(opts.servers) do
 			server_opts = server_opts == true and {} or server_opts
 			server_opts.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server_opts.capabilities or {})
-
 			vim.lsp.config(server, server_opts)
 		end
+
+		require("mason").setup()
+		require("mason-lspconfig").setup({
+			ensure_installed = vim.tbl_keys(opts.servers),
+			automatic_enable = true,
+		})
 	end,
 }

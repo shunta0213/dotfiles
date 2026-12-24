@@ -5,3 +5,4 @@ bg-saved.cfg
 
 # machine-specific shell settings
 .zshrc.local
+nvim.log

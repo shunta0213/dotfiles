@@ -1,0 +1,247 @@
+config-version = 2
+# ============================================================
+# General
+# ============================================================
+
+start-at-login = true
+auto-reload-config = true
+
+# ============================================================
+# Layout
+# ============================================================
+
+# Tile windows by default
+default-root-container-layout = 'tiles'
+
+# Automatically choose horizontal or vertical orientation
+default-root-container-orientation = 'auto'
+
+# Keep the container tree simple
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# ============================================================
+# Workspaces
+# ============================================================
+
+# General-purpose workspaces:
+#   1-9
+#
+# Dedicated application workspaces:
+#   term = iTerm
+#   chat = Slack
+#   web  = Chrome
+
+persistent-workspaces = [
+    '1', '2', '3', '4', '5',
+    'term', 'chat', 'web',
+]
+
+# ============================================================
+# Gaps
+# ============================================================
+
+# Gap between tiled windows
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+
+# Gap between windows and screen edges
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = 8
+gaps.outer.right = 8
+
+# ============================================================
+# Application routing
+# ============================================================
+
+on-window-detected = [
+    # iTerm -> term
+    {
+        if = 'test %{app-bundle-id} = com.googlecode.iterm2',
+        run = 'move-node-to-workspace term',
+    },
+
+    # Slack -> chat
+    {
+        if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap',
+        run = 'move-node-to-workspace chat',
+    },
+
+    # Google Chrome -> web
+    {
+        if = 'test %{app-bundle-id} = com.google.Chrome',
+        run = 'move-node-to-workspace web',
+    },
+]
+
+# ============================================================
+# Main bindings
+# ============================================================
+
+[mode.main.binding]
+
+# ------------------------------------------------------------
+# Dedicated applications
+# ------------------------------------------------------------
+
+# F13 -> iTerm
+f13 = [
+    'exec-and-forget open -b com.googlecode.iterm2',
+    'workspace term',
+]
+
+# F14 -> Slack
+f14 = [
+    'exec-and-forget open -b com.tinyspeck.slackmacgap',
+    'workspace chat',
+]
+
+# F15 -> Chrome
+f15 = [
+    'exec-and-forget open -b com.google.Chrome',
+    'workspace web',
+]
+
+# cmd+1 -> iTerm
+cmd-1 = [
+    'exec-and-forget open -b com.googlecode.iterm2',
+    'workspace term',
+]
+
+# cmd+2 -> Slack
+cmd-2 = [
+    'exec-and-forget open -b com.tinyspeck.slackmacgap',
+    'workspace chat',
+]
+
+# cmd+3 -> Chrome
+cmd-3 = [
+    'exec-and-forget open -b com.google.Chrome',
+    'workspace web',
+]
+
+# ------------------------------------------------------------
+# Workspace navigation
+# ------------------------------------------------------------
+f16 = 'workspace 1'
+f17 = 'workspace 2'
+f18 = 'workspace 3'
+f19 = 'workspace 4'
+f20 = 'workspace 5'
+
+cmd-4 = 'workspace 1'
+cmd-5 = 'workspace 2'
+cmd-6 = 'workspace 3'
+cmd-7 = 'workspace 4'
+cmd-8 = 'workspace 5'
+
+# Switch back to the previously focused workspace
+ctrl-tab = 'workspace-back-and-forth'
+
+# ------------------------------------------------------------
+# Move windows between workspaces
+# ------------------------------------------------------------
+shift-f15 = 'move-node-to-workspace web'
+shift-f16 = 'test-not %{workspace} = term && test-not %{workspace} = chat && move-node-to-workspace 1'
+shift-f17 = 'test-not %{workspace} = term && test-not %{workspace} = chat && move-node-to-workspace 2'
+shift-f18 = 'test-not %{workspace} = term && test-not %{workspace} = chat && move-node-to-workspace 3'
+shift-f19 = 'test-not %{workspace} = term && test-not %{workspace} = chat && move-node-to-workspace 4'
+shift-f20 = 'test-not %{workspace} = term && test-not %{workspace} = chat && move-node-to-workspace 5'
+
+ctrl-shift-1 = 'move-node-to-workspace 1'
+ctrl-shift-2 = 'move-node-to-workspace 2'
+ctrl-shift-3 = 'move-node-to-workspace 3'
+ctrl-shift-4 = 'move-node-to-workspace 4'
+ctrl-shift-5 = 'move-node-to-workspace 5'
+
+# ------------------------------------------------------------
+# Focus windows
+# ------------------------------------------------------------
+
+ctrl-f17 = 'focus left'
+ctrl-f18 = 'focus down'
+ctrl-f19 = 'focus up'
+ctrl-f20 = 'focus right'
+
+# ------------------------------------------------------------
+# Move windows
+# ------------------------------------------------------------
+
+ctrl-shift-f17 = 'move left'
+ctrl-shift-f18 = 'move down'
+ctrl-shift-f19 = 'move up'
+ctrl-shift-f20 = 'move right'
+
+# ------------------------------------------------------------
+# Resize windows
+# ------------------------------------------------------------
+
+ctrl-cmd-f17 = 'resize width -50'
+ctrl-cmd-f18 = 'resize height +50'
+ctrl-cmd-f19 = 'resize height -50'
+ctrl-cmd-f20 = 'resize width +50'
+
+# ------------------------------------------------------------
+# Layout
+# ------------------------------------------------------------
+
+# Switch between horizontal and vertical tiling
+alt-slash = 'layout tiles horizontal vertical'
+
+# Toggle AeroSpace fullscreen
+alt-f = 'fullscreen'
+
+# ------------------------------------------------------------
+# Service mode
+# ------------------------------------------------------------
+
+alt-shift-semicolon = 'mode service'
+
+# ============================================================
+# Service mode bindings
+# ============================================================
+
+[mode.service.binding]
+
+# Return to main mode
+esc = 'mode main'
+
+# Flatten the current workspace tree
+r = [
+    'flatten-workspace-tree',
+    'mode main',
+]
+
+# Toggle between floating and tiling
+f = [
+    'layout floating tiling',
+    'mode main',
+]
+
+# Close all windows except the focused window
+backspace = [
+    'close-all-windows-but-current',
+    'mode main',
+]
+
+# Join the focused window with a neighboring container
+alt-shift-h = [
+    'join-with left',
+    'mode main',
+]
+
+alt-shift-j = [
+    'join-with down',
+    'mode main',
+]
+
+alt-shift-k = [
+    'join-with up',
+    'mode main',
+]
+
+alt-shift-l = [
+    'join-with right',
+    'mode main',
+]

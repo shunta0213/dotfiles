@@ -1,7 +1,8 @@
+local augroup = vim.api.nvim_create_augroup("user_config", { clear = true })
+
 -- Terminal
-vim.api.nvim_create_augroup("lazyvim_terminal", { clear = true })
 vim.api.nvim_create_autocmd("TermOpen", {
-	group = "lazyvim_terminal",
+	group = augroup,
 	callback = function()
 		vim.cmd("startinsert")
 		vim.cmd("setlocal nonumber norelativenumber")

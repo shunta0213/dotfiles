@@ -8,10 +8,10 @@ return {
 			function()
 				require("neo-tree.command").execute({
 					toggle = true,
-					dire = require("utils").get_root(),
+					dir = vim.fs.root(0, ".git") or vim.uv.cwd(),
 				})
 			end,
-			desc = "Explorer NeoTree RootDir",
+			desc = "Explorer NeoTree (root dir)",
 		},
 	},
 	dependencies = {
@@ -24,7 +24,4 @@ return {
 			width = 30,
 		},
 	},
-	conifg = function(_, opts)
-		require("neo-tree").setup(opts)
-	end,
 }

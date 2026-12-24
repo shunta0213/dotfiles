@@ -37,8 +37,7 @@ COMMON="
 "
 
 MAC="
-.config/yabai
-.config/skhd
+.config/aerospace
 "
 
 LINUX="
@@ -54,6 +53,8 @@ LINUX="
 # Links created by older versions of this script that are no longer managed.
 OBSOLETE="
 .gitignore
+.config/yabai
+.config/skhd
 "
 
 # ---------------------------------------------------------------------------
