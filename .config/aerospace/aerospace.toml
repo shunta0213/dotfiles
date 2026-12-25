@@ -31,10 +31,11 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 #   term = iTerm
 #   chat = Slack
 #   web  = Chrome
+#   orca = Orca
 
 persistent-workspaces = [
     '1', '2', '3', '4', '5',
-    'term', 'chat', 'web',
+    'term', 'chat', 'web', 'orca',
 ]
 
 # ============================================================
@@ -73,6 +74,12 @@ on-window-detected = [
         if = 'test %{app-bundle-id} = com.google.Chrome',
         run = 'move-node-to-workspace web',
     },
+
+    # Orca -> orca
+    {
+        if = 'test %{app-bundle-id} = com.stablyai.orca',
+        run = 'move-node-to-workspace orca',
+    },
 ]
 
 # ============================================================
@@ -101,6 +108,12 @@ f14 = [
 f15 = [
     'exec-and-forget open -b com.google.Chrome',
     'workspace web',
+]
+
+# Ctrl+F13 -> Orca (Cornix: MO(2)+F; F16-F20 are used by MO(3))
+ctrl-f13 = [
+    'exec-and-forget open -b com.stablyai.orca',
+    'workspace orca',
 ]
 
 # cmd+1 -> iTerm
