@@ -117,3 +117,6 @@ path_prepend "$HOME/.local/bin"
 
 # machine-specific settings (not tracked by git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+# locale
+export LC_MESSAGES=C
